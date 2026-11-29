@@ -1,0 +1,21 @@
+question_id,question,field,year
+q002,How do employees describe annual performance appraisals?,,
+q004,What do reviews say about interactions with HR?,,
+q012,What do employees say about mentorship and opportunities to learn new skills?,pros,
+q014,What aspects of the company culture do employees praise most?,pros,
+q019,What positive feedback about employee discounts was posted in 2022?,pros,2022
+q022,What was the exact amount each company's HR department spent on training in 2023?,,2023
+q024,Do employees mention burnout at work?,cons,
+q026,Are employees satisfied with their PTO?,pros,
+q027,What do employees say about the 401(k) plan?,,
+q032,Do employees feel they are treated fairly when it comes to pay?,,
+q033,Do employees complain about heavy workloads and low pay?,cons,
+q040,What were the main complaints about management in 2022?,cons,2022
+q043,Do companies offer visa sponsorship for international employees?,,
+q045,employees' view on overtime?,,
+q052,Are employees worried they could lose their job at any moment?,cons,
+q054,Is it hard for employees to get a day off when they need one?,cons,
+q055,What do employees say about heavy workloads and short staffing?,cons,
+q059,What do employees dislike about their working hours?,cons,
+q060,What do employees appreciate about the training they received?,pros,
+q062,What did employees complain about regarding workload in 2022?,cons,2022

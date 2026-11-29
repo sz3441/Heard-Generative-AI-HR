@@ -5,7 +5,7 @@ Owner: Zirou Zhang
 ## Files
 - `build_index.py`: `load_reviews`, `job_level`, `make_passages`, `save_index`, `build_index`
 - `search.py`: `load_index`, `semantic_search`, `bm25_search`, `bm25_stem_search`, `hybrid_search`, `group_size`, `safe_search`
-- `evaluate.py`: `recall_at_k`, `reciprocal_rank`, `evaluate`
+- `evaluate.py`: `recall_at_k` (capped), `reciprocal_rank`, `evaluate`
 
 ## Indexes
 | Folder | Data | Use |
@@ -31,7 +31,7 @@ hits = semantic_search(index, "complaints about salary", k=5, field="cons")
 hits = semantic_search(index, "bad management", k=5, field="cons", filters={"year": 2023})
 hits[["passage_id", "text", "score"]]
 ```
-All search functions take the same arguments and return the same table, so switching methods only changes the function name. The final method (semantic or hybrid) will be chosen in A4.
+All search functions take the same arguments and return the same table, so switching methods only changes the function name. Default method: `hybrid_search` (chosen on the dev set in A4.2).
 
 ## Group filters and privacy (A5) — use this in the app
 Use `safe_search` for anything user-facing (API, generation). It filters by employee group and hides
@@ -57,6 +57,15 @@ else:
 - Do NOT show `group_size` to users: an exact small count can identify people. Show `message` only.
 - Reviews without a job title ("Anonymous Employee" or blank, 27% of Deloitte) have `job_level = "unknown"`; they are excluded from level filters, and their level is never inferred.
 - The four search functions above do not apply suppression; they are for evaluation (A4) only.
+
+## Evaluation (A3/A4)
+- Questions: `eval/qa_questions.csv` (66 questions; `split` = dev/test, stratified by `query_type`; `gold_ids` = relevant passage IDs joined by ";").
+- Gold labels (dev): pooled top 10 from 4 methods, labeled blind (`dev_labeling.xlsx`), plus a keyword supplement for questions with < 10 relevant (`dev_supplement.xlsx`); merged in `dev_labels_all.csv`. `dev_pool_sources.csv` records which method found each passage (not opened during labeling).
+- Metrics: Recall@5, Recall@10, MRR. Recall is capped: hits@k / min(k, |gold|) (BEIR R_cap@k), so broad questions can reach 1.0.
+- Dev results (`dev_results.csv`, 18 answerable questions): hybrid R@5 0.767, MRR 0.894; semantic R@5 0.667, MRR 0.848.
+- Test set is held out until methods are fixed; it is run once.
+- `QUERY_WORDS` in `search.py` is shared with B4 (import `QUERY_STEMS` / `tokenize_stem(question, is_query=True)`).
+- `eval/dev_questions_for_b4.csv`: dev questions for B4 generation (A6).
 
 Rebuild an index:
 ```python
