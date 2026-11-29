@@ -1,0 +1,2 @@
+# Optional: only needed after receiving the trained LoRA adapter directory.
+peft>=0.12

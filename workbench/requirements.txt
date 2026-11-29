@@ -1,0 +1,4 @@
+# Run this from the Heard repository root: pip install -r workbench/requirements.txt
+fastapi>=0.110,<1
+uvicorn[standard]>=0.30,<1
+-r ../part_b/B4_Cited_Answer_Generation/requirements.txt

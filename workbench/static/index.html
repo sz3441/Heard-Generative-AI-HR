@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Heard — HR Review Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">H</span><span>Heard <small>HR INTELLIGENCE</small></span></div>
+      <p class="side-note">Evidence-backed analysis of employee feedback.</p>
+      <div class="side-heading">SOURCE</div>
+      <label for="corpus">Review corpus</label>
+      <select id="corpus"><option value="kaggle_demo">Loading indexes…</option></select>
+      <div class="side-heading">FILTERS</div>
+      <label for="firm">Company</label>
+      <select id="firm"><option value="">All companies</option></select>
+      <label for="field">Review section</label>
+      <select id="field"><option value="">Pros &amp; cons</option><option value="pros">Pros</option><option value="cons">Cons</option><option value="advice">Advice</option></select>
+      <label for="year">Year</label>
+      <select id="year"><option value="">Any year</option></select>
+      <label for="employment">Employment status</label>
+      <select id="employment"><option value="">All statuses</option></select>
+      <label for="level">Job level</label>
+      <select id="level"><option value="">All levels</option></select>
+      <label for="method">Retrieval method</label>
+      <select id="method"><option value="hybrid" selected>Hybrid (BM25 + semantic)</option><option value="semantic">Semantic</option></select>
+      <div class="privacy">Groups with fewer than 5 reviews are hidden in search and Q&amp;A.</div>
+      <div class="sidebar-bottom">Class project · Local prototype<br/>Not for confidential employee data.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><span class="eyebrow">HEARD / WORKSPACE</span><span id="health" class="status">Checking service…</span></header>
+      <div class="hero"><h1>Understand what employees are saying.</h1><p>Explore patterns, retrieve supporting comments, and ask grounded HR questions.</p></div>
+      <nav class="tabs" aria-label="Workbench views">
+        <button type="button" class="tab active" data-tab="overview">Overview</button>
+        <button type="button" class="tab" data-tab="search">Review search</button>
+        <button type="button" class="tab" data-tab="ask">Ask Heard</button>
+        <button type="button" class="tab" data-tab="classify">Aspect classifier</button>
+      </nav>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="tab-overview" class="panel tab-panel">
+        <div class="section-head"><h2>Corpus overview</h2><span class="muted">Saved embedding indexes · not the entire dataset</span></div>
+        <div id="metrics" class="metric-grid"><div class="metric">Loading corpus…</div></div>
+        <div class="two-col">
+          <div class="surface"><h3>Rating-derived overall sentiment</h3><p class="muted small">Weak labels, not LoRA predictions</p><div id="sentiment-chart" class="bars"></div></div>
+          <div class="surface"><h3>Reviews by year</h3><p class="muted small">Only year groups with 5+ reviews are displayed</p><div id="year-chart" class="bars"></div></div>
+        </div>
+        <p id="overview-note" class="footnote"></p>
+      </section>
+      <section id="tab-search" class="panel tab-panel" hidden>
+        <div class="section-head"><div><h2>Review search</h2><p class="muted">Retrieve actual employee feedback with traceable passage IDs.</p></div></div>
+        <form id="search-form" class="surface form-surface"><label for="search-query">Search query</label><div class="input-row"><input id="search-query" value="complaints about promotions" maxlength="1000" required/><button class="primary" type="submit">Find evidence</button></div></form>
+        <div id="search-results" class="results"></div>
+      </section>
+      <section id="tab-ask" class="panel tab-panel" hidden>
+        <div class="section-head"><div><h2>Ask Heard</h2><p class="muted">Grounded answers generated using your team's B4 Qwen pipeline.</p></div></div>
+        <form id="ask-form" class="surface form-surface"><label for="ask-question">Question</label><textarea id="ask-question" rows="3" maxlength="1000" required>Why are employees unhappy about promotions?</textarea><div class="action-row"><button class="primary" type="submit">Generate cited answer</button><span class="muted small">First request can download Qwen model weights.</span></div></form>
+        <div id="ask-results" class="results"></div>
+      </section>
+      <section id="tab-classify" class="panel tab-panel" hidden>
+        <div class="section-head"><div><h2>Aspect classifier</h2><p class="muted">Your teammate's B2 LoRA model (requires adapter files).</p></div></div>
+        <form id="classify-form" class="surface form-surface">
+          <div class="form-grid"><div><label for="review-id">Review ID (optional)</label><input id="review-id" placeholder="kaggle_000123"/></div><div><label for="aspect">Aspect</label><select id="aspect"><option value="work_life_balance">Work-life balance</option><option value="culture_values">Culture and values</option><option value="diversity_inclusion">Diversity and inclusion</option><option value="career_opp">Career opportunities</option><option value="comp_benefits">Compensation and benefits</option><option value="senior_mgmt">Senior management</option></select></div></div>
+          <label for="review-text">Employee review</label><textarea id="review-text" rows="5" maxlength="15000" placeholder="PROS: Supportive coworkers. CONS: Promotions are slow." required></textarea>
+          <div class="action-row"><button class="primary" type="submit">Classify sentiment</button><span id="adapter-status" class="muted small">Checking LoRA adapter…</span></div>
+        </form>
+        <div class="notice minor">The classifier only predicts <b>positive / neutral / negative</b> for the selected aspect. It does not determine whether the aspect was mentioned.</div>
+        <div id="classify-results" class="results"></div>
+      </section>
+      <footer>Every citation should be checked against its original review. Simple display masking does not provide complete PII protection.</footer>
+    </main>
+  </div>
+</body>
+</html>
