@@ -63,7 +63,18 @@ else:
 - Gold labels (dev): pooled top 10 from 4 methods, labeled blind (`dev_labeling.xlsx`), plus a keyword supplement for questions with < 10 relevant (`dev_supplement.xlsx`); merged in `dev_labels_all.csv`. `dev_pool_sources.csv` records which method found each passage (not opened during labeling).
 - Metrics: Recall@5, Recall@10, MRR. Recall is capped: hits@k / min(k, |gold|) (BEIR R_cap@k), so broad questions can reach 1.0.
 - Dev results (`dev_results.csv`, 18 answerable questions): hybrid R@5 0.767, MRR 0.894; semantic R@5 0.667, MRR 0.848.
-- Test set is held out until methods are fixed; it is run once.
+- Gold labels (test, 42 answerable questions): pooled top 5 from 4 methods, labeled blind (`test_labeling.xlsx`); keyword supplement for questions with < 5 relevant, labeled until 5 relevant / 40 rows / all hits (`test_supplement.xlsx`); merged in `test_labels_all.csv`.
+- Test was run once after the method was fixed on dev (`results_at5.csv`, Recall@5 and MRR@5 for dev and test):
+
+| method | R@5 dev | R@5 test | MRR@5 dev | MRR@5 test |
+|---|---|---|---|---|
+| hybrid | 0.767 | 0.658 | 0.894 | 0.779 |
+| bm25_stem | 0.644 | 0.629 | 0.769 | 0.723 |
+| bm25 | 0.522 | 0.548 | 0.685 | 0.673 |
+| semantic | 0.667 | 0.507 | 0.833 | 0.674 |
+
+- Test: hybrid beats semantic on 17 vs 1 questions (sign test p < 0.001); hybrid vs bm25_stem 10 vs 8 (p = 0.82, no significant difference). Semantic is weakest on acronym questions (R@5 0.289).
+- Use `hybrid_search` as the default in B4 and the API.
 - `QUERY_WORDS` in `search.py` is shared with B4 (import `QUERY_STEMS` / `tokenize_stem(question, is_query=True)`).
 - `eval/dev_questions_for_b4.csv`: dev questions for B4 generation (A6).
 
