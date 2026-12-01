@@ -22,6 +22,7 @@ QUERY_WORDS = {
     "complain", "complaint", "like", "dislike", "problem", "issue", "concern",
     "employee", "staff", "worker", "say", "mention", "think", "feel",
     "review", "feedback",
+    "people", "unhappy", "report",  # merged from B4 _GENERIC_QUERY_WORDS
 }  # Words that describe the request, not its content
 QUERY_STEMS = {stemmer.stem(w) for w in QUERY_WORDS}
 
