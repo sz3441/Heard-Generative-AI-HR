@@ -117,6 +117,15 @@ def _adapter_path() -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
+def _adapter_version(path: Path) -> str:
+    """Identify the selected adapter without loading model weights."""
+    if path.name == "lora_v2":
+        return "LoRA v2"
+    if path.name == "lora_final_adapter":
+        return "LoRA v1"
+    return "LoRA"
+
+
 def _check_index(name: IndexKey) -> Path:
     folder = INDEX_PATHS[name]
     for filename in ("manifest.json", "passages.parquet", "embeddings.npy"):
@@ -191,6 +200,7 @@ def health():
             "manifest.json", "passages.parquet", "embeddings.npy"))
             for name, folder in INDEX_PATHS.items()},
         "classifier_adapter_present": (adapter / "adapter_config.json").is_file(),
+        "classifier_adapter_version": _adapter_version(adapter) if (adapter / "adapter_config.json").is_file() else None,
         "aspects": list(ASPECTS),
     }
 
@@ -326,8 +336,8 @@ def classify(request: ClassifyRequest):
     if not (adapter / "adapter_config.json").is_file():
         raise HTTPException(
             status_code=503,
-            detail="LoRA adapter missing. Place your teammate's lora_final_adapter/ "
-                   "at the configured HEARD_ADAPTER_PATH. No prediction was generated.",
+            detail="LoRA adapter missing. Configure HEARD_ADAPTER_PATH to a valid adapter "
+                   "directory. No prediction was generated.",
         )
     try:
         with _CLASSIFICATION_LOCK:
@@ -337,8 +347,8 @@ def classify(request: ClassifyRequest):
     except Exception as exc:
         raise HTTPException(
             status_code=503,
-            detail="LoRA inference failed. Original B2 inference expects FP16/auto "
-                   "device placement and may need adjustment on Apple Silicon.",
+            detail="LoRA inference failed. Check adapter files, dependencies, and "
+                   "device compatibility.",
         ) from exc
     label = prediction.get("sentiment")
     if label not in {"positive", "neutral", "negative"}:
@@ -347,4 +357,5 @@ def classify(request: ClassifyRequest):
                 "warning": "Model output was not a valid three-class sentiment label."}
     return {"review_id": request.review_id, "aspect": request.aspect,
             "sentiment": label, "status": "ok",
+            "model_version": _adapter_version(adapter),
             "warning": "This model does not detect aspect presence. Neutral is NOT not_mentioned."}
