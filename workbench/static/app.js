@@ -110,6 +110,7 @@ function renderClassify(target,data){
   target.replaceChildren();const pane=el('div','answer-box');
   pane.append(el('h3','',data.status==='ok'?'Classification result':'No valid prediction'),
               el('p','answer',data.sentiment || 'Unable to classify'),
+              el('p','footnote',data.model_version ? `Model: ${data.model_version}` : ''),
               el('p','footnote',data.warning));
   target.append(pane);
 }
@@ -132,7 +133,7 @@ async function init(){
   try {
     const [h,listing]=await Promise.all([api('/api/health'),api('/api/indexes')]);
     $('health').textContent='API online';
-    $('adapter-status').textContent=h.classifier_adapter_present ? 'Adapter present · may require compatible device settings' : 'Adapter not found — ask your B2 teammate for model files';
+    $('adapter-status').textContent=h.classifier_adapter_present ? (h.classifier_adapter_version || 'LoRA model') + ' adapter detected' : 'LoRA model adapter not found';
     const dropdown=$('corpus');dropdown.replaceChildren();
     for(const corpus of listing.indexes){const opt=el('option','',corpus.label+(corpus.available?'':' (not present)'));opt.value=corpus.id;opt.disabled=!corpus.available;dropdown.append(opt);}
     const chosen=listing.indexes.find(x=>x.available);
