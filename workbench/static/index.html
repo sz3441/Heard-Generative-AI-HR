@@ -56,12 +56,12 @@
         <div id="search-results" class="results"></div>
       </section>
       <section id="tab-ask" class="panel tab-panel" hidden>
-        <div class="section-head"><div><h2>Ask Heard</h2><p class="muted">Grounded answers generated using your team's B4 Qwen pipeline.</p></div></div>
+        <div class="section-head"><div><h2>Ask Heard</h2><p class="muted">Grounded answers generated using the B4 Qwen pipeline.</p></div></div>
         <form id="ask-form" class="surface form-surface"><label for="ask-question">Question</label><textarea id="ask-question" rows="3" maxlength="1000" required>Why are employees unhappy about promotions?</textarea><div class="action-row"><button class="primary" type="submit">Generate cited answer</button><span class="muted small">First request can download Qwen model weights.</span></div></form>
         <div id="ask-results" class="results"></div>
       </section>
       <section id="tab-classify" class="panel tab-panel" hidden>
-        <div class="section-head"><div><h2>Aspect classifier</h2><p class="muted">Your teammate's B2 LoRA model (requires adapter files).</p></div></div>
+        <div class="section-head"><div><h2>Aspect classifier</h2><p class="muted">LoRA sentiment model integrated with the Heard HR Workbench.</p></div></div>
         <form id="classify-form" class="surface form-surface">
           <div class="form-grid"><div><label for="review-id">Review ID (optional)</label><input id="review-id" placeholder="kaggle_000123"/></div><div><label for="aspect">Aspect</label><select id="aspect"><option value="work_life_balance">Work-life balance</option><option value="culture_values">Culture and values</option><option value="diversity_inclusion">Diversity and inclusion</option><option value="career_opp">Career opportunities</option><option value="comp_benefits">Compensation and benefits</option><option value="senior_mgmt">Senior management</option></select></div></div>
           <label for="review-text">Employee review</label><textarea id="review-text" rows="5" maxlength="15000" placeholder="PROS: Supportive coworkers. CONS: Promotions are slow." required></textarea>
