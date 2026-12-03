@@ -1,0 +1,8 @@
+,dev v1 (before fix),dev v2 (final B4),test (final B4)
+correct answers,13,13,23
+false refusals,5,5,19
+correct refusals,1,2,3
+missed refusals,1,0,1
+citation precision,0.917,0.857,0.738
+citation recall,0.623,0.536,0.632
+answers <= 3 words,7 / 14,1 / 13,0 / 24

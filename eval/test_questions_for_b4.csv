@@ -1,0 +1,47 @@
+question_id,question,field,year
+q001,What do employees say about health insurance coverage?,,
+q003,What comments mention employee referral bonuses?,,
+q005,Do employees describe pressure to meet KPIs?,cons,
+q006,How do employees discuss RSUs as part of their compensation?,pros,
+q007,Do employees feel safe speaking up when something seems unfair?,cons,
+q008,Do employees feel their achievements are noticed and appreciated?,pros,
+q009,Do employees trust the fairness of how work assignments are distributed?,cons,
+q010,Can employees get help from coworkers when facing unfamiliar tasks?,pros,
+q011,How do employees connect unclear promotion criteria with favoritism?,cons,
+q013,Do employees associate frequent changes in priorities with poor project coordination?,cons,
+q015,What complaints do employees have about workplace politics?,cons,
+q016,What do employees appreciate about the company's products or services?,pros,
+q017,What improvements do employees recommend for internal communication?,advice,
+q018,What did employees say about business travel requirements in 2022?,,2022
+q020,What did employees complain about regarding training in 2023?,cons,2023
+q021,What percentage of all workers received a promotion in 2025?,,2025
+q023,What do employees say about career development?,,
+q025,What do employees say about salary transparency?,,
+q028,What do employees say about the CEO?,,
+q029,Do employees feel they have enough time for their personal lives?,cons,
+q030,Do employees feel they have room to grow in the company?,pros,
+q031,Do employees feel comfortable sharing their opinions with managers?,pros,
+q034,Do employees like the company culture and flexible working hours?,pros,
+q035,Do employees complain about poor communication and unclear expectations?,cons,
+q036,What do employees like about the office or location?,pros,
+q037,What do employees appreciate about their coworkers?,pros,
+q038,What do employees dislike about the work environment?,cons,
+q039,What do employees like about the benefits package?,pros,
+q041,What were the main complaints about pay in 2023?,cons,2023
+q042,What did employees appreciate about their managers in 2022?,pros,2022
+q044,Do employees mention paid volunteer days?,,
+q046,employees' view on onboarding?,,
+q047,employees view on layoffs?,,
+q048,is WLB good or poor?,cons,
+q049,how is WFH?,pros,
+q050,How do employees describe OT pay?,,
+q051,Do employees work at weekend?,cons,
+q053,Do new hires feel they were thrown in without proper preparation?,cons,
+q056,Do employees praise both flexible schedules and remote work?,pros,
+q057,Do employees link poor training to high turnover?,cons,
+q058,What do employees like about the work-life balance?,pros,
+q061,What do employees suggest management change about training?,advice,
+q063,What did employees say about job security in 2023?,,2023
+q064,What did employees like about remote work in 2022?,pros,2022
+q065,Do employees mention a four-day work week?,,
+q066,Do employees mention sabbatical leave?,,

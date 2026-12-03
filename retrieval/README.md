@@ -78,6 +78,13 @@ else:
 - `QUERY_WORDS` in `search.py` is shared with B4 (import `QUERY_STEMS` / `tokenize_stem(question, is_query=True)`).
 - `eval/dev_questions_for_b4.csv`: dev questions for B4 generation (A6).
 
+## Generation evaluation (A6) and final tables (A7)
+- B4 outputs (`generate_cited_answer`, hybrid, k=5, `indexes/brightdata_eval`), produced by Part B: `eval/dev_generation_v1.csv` (before B4 fix), `eval/dev_generation.csv` (final B4), `eval/test_generation.csv` (final B4, run once). Questions sent to B4: `eval/dev_questions_for_b4.csv`, `eval/test_questions_for_b4.csv`.
+- B4's retrieved passages match our hybrid top 5 for every question (dev 20/20, test 46/46), so citations are judged against the gold labels.
+- Metrics: outcome per question (correct answer / false refusal / correct refusal / missed refusal); citation precision = cited ∩ gold / cited; citation recall = cited ∩ gold / gold among the 5 passages shown to Qwen; answers ≤ 3 words.
+- Test (final B4): 23 of 42 answerable questions answered, 19 false refusals (45%; 16 with gold in the top 5 → generation-side); 3 of 4 unanswerable questions refused; citation precision 0.738, citation recall 0.632.
+- Final tables (`eval/tables/`): `a7_retrieval_overall.csv` (Recall@5 / MRR@5, dev vs test), `a7_test_by_type.csv` (test Recall@5 by query type), `a7_generation.csv` (dev v1 / dev v2 / test).
+
 Rebuild an index:
 ```python
 from retrieval.build_index import build_index
