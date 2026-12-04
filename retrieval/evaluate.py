@@ -2,9 +2,9 @@ import pandas as pd
 
 
 def recall_at_k(retrieved_ids, gold_ids, k):
-    """Share of gold passages that appear in the top-k results."""
-    top_k = set(retrieved_ids[:k])
-    return len(top_k & set(gold_ids)) / len(gold_ids)
+    # capped recall: denominator = min(k, |gold|), following BEIR
+    hits = len(set(retrieved_ids[:k]) & set(gold_ids))
+    return hits / min(k, len(gold_ids))
 
 
 def reciprocal_rank(retrieved_ids, gold_ids):

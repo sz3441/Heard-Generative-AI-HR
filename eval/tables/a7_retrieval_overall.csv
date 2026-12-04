@@ -1,0 +1,5 @@
+method,Recall@5 dev,Recall@5 test,MRR@5 dev,MRR@5 test
+hybrid,0.767,0.658,0.894,0.779
+bm25_stem,0.644,0.629,0.769,0.723
+bm25,0.522,0.548,0.685,0.673
+semantic,0.667,0.507,0.833,0.674
