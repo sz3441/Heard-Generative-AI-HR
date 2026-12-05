@@ -2,23 +2,32 @@
 
 A generative AI tool that helps HR teams turn employee feedback into evidence-backed insights.
 
-## Quick start
+## Quick start — Docker (recommended)
 
-From a terminal:
+Start Docker Desktop first, then run:
 
 ```bash
 git clone https://github.com/sz3441/Heard-Generative-AI-HR.git
 cd Heard-Generative-AI-HR
 git lfs install && git lfs pull
+docker build -t heard-workbench .
+docker run --rm -p 8000:8000 -v heard-hf-cache:/app/.cache/huggingface heard-workbench
+```
+
+Open **http://localhost:8000** for the workbench, **http://localhost:8000/docs** for interactive FastAPI endpoints, or **http://localhost:8000/api/health** for status. Model downloads may take time on the first run.
+
+**[Full Docker and local Python setup, API testing, and troubleshooting](SETUP.md)**
+
+### Local Python alternative
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r workbench/requirements.txt
 python -m uvicorn workbench.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:8000**.
-
-**[Full installation and troubleshooting instructions](SETUP.md)**
+For LoRA classification locally, also install `workbench/requirements-lora.txt`.
 
 ## Project structure
 
