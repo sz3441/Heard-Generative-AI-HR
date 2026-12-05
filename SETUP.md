@@ -1,6 +1,68 @@
-# Heard Workbench — Local Setup
+# Heard Workbench — Docker and Local Setup
 
-This guide starts the integrated Heard demo from the `main` branch.
+This guide starts the integrated Heard demo from the `main` branch. **Docker is the recommended launch method**, especially for grading and reproducibility. A local Python alternative is provided below.
+
+## Recommended: Run Heard with Docker
+
+### Prerequisites
+
+- Docker Desktop (macOS/Windows) or Docker Engine (Linux), running before you build
+- Git and Git LFS
+- Internet access for the initial build and Hugging Face model downloads
+- Enough free disk space and RAM for the retrieval and language models
+
+### 1. Clone the repository and download large files
+
+```bash
+git clone https://github.com/sz3441/Heard-Generative-AI-HR.git
+cd Heard-Generative-AI-HR
+git lfs install
+git lfs pull
+```
+
+If the repository is already cloned, switch to `main`, pull its latest changes, and run `git lfs pull` instead. Run Docker commands from the repository root—the folder containing `Dockerfile`, `workbench/`, and `indexes/`.
+
+### 2. Start Docker and build the image
+
+Open Docker Desktop and ensure its engine is running, then run:
+
+```bash
+docker info
+docker build -t heard-workbench .
+```
+
+The build installs FastAPI, retrieval/generation dependencies, and the optional LoRA inference dependency. Precomputed indexes and local LoRA adapter files are copied into the image. The base Hugging Face models are downloaded when first needed.
+
+### 3. Run the container
+
+```bash
+docker run --rm -p 8000:8000 \
+  -v heard-hf-cache:/app/.cache/huggingface \
+  heard-workbench
+```
+
+Leave this terminal window open while using the workbench. The named volume reuses downloaded Hugging Face models between container runs. On a first run, model loading or downloads may take time.
+
+### 4. Open and test the workbench
+
+- Workbench interface: http://localhost:8000/
+- FastAPI Swagger UI: http://localhost:8000/docs
+- API health and index availability: http://localhost:8000/api/health
+
+In the workbench, try **Review Search**, **Ask Heard**, and **Aspect Classifier**. To verify the assignment's API requirement, use Swagger UI to submit a request to `POST /api/ask` and check the answer/citations, or test `POST /api/search` and `POST /api/classify`. A successful health check alone does not verify that model inference works.
+
+The container exposes port 8000 on your computer. To stop it, press **Ctrl+C** in its terminal.
+
+### 5. Docker troubleshooting
+
+- **Cannot connect to Docker daemon:** Start Docker Desktop, then confirm `docker info` works.
+- **Port 8000 already allocated:** Stop the existing local FastAPI server/container, or publish `-p 8001:8000` and use http://localhost:8001/.
+- **Missing passages/embeddings or unreadable Parquet files:** Run `git lfs pull` before building and rebuild with `docker build -t heard-workbench .`. Check that the files in `indexes/` are real data, not Git LFS pointer text.
+- **Model download or classification failure:** Ensure internet access and sufficient RAM. Inspect the container terminal logs. First-use downloads may be slow.
+- **Docker build fails:** Confirm the command runs from the repository root and Docker Desktop has enough resources.
+
+## Alternative: Run Heard locally with Python
+
 Run all commands in Terminal on macOS or Linux; on Windows use a compatible shell and activate the environment accordingly.
 
 ## 1. Prerequisites
