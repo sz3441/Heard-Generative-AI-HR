@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+.ipynb_checkpoints
+data/
+eval/
+notebooks/
+*.ipynb
+.DS_Store
